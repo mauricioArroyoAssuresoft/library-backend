@@ -1,0 +1,13 @@
+@baseUrl = http://localhost:5299
+
+### Get all books
+GET {{baseUrl}}/api/books
+Accept: application/json
+
+### Add a book
+POST {{baseUrl}}/api/books
+Content-Type: application/json
+
+{
+  "title": "dune"
+}
