@@ -1,0 +1,60 @@
+## .NET / C# build outputs
+[Bb]in/
+[Oo]bj/
+[Ll]og/
+[Ll]ogs/
+*.user
+*.userosscache
+*.sln.docstates
+*.suo
+*.userprefs
+*.csproj.user
+*.publishproj
+publish/
+out/
+
+## Solution / IDE metadata
+.vs/
+*.slnx.user
+*.csprojAssemblyReference.cache
+*.pidb
+*.svclog
+*.scc
+*.cachefile
+ClientBin/
+~$*
+*~.db*
+*.dbmdl
+*.dbproj.schemaview
+*.jfm
+*.pfx
+*.publishsettings
+*.vscode/
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+*.code-workspace
+
+## Secrets & local config (keep appsettings.json, ignore local overrides)
+appsettings.*.json
+!appsettings.json
+!appsettings.Development.json
+secrets.json
+
+## NuGet & Test artifacts
+*.nupkg
+*.snupkg
+**/[Pp]ackages/*
+!**/[Pp]ackages/build/
+*.nuget.props
+*.nuget.targets
+TestResults/
+[Tt]est[Rr]esult*/
+coverage*.json
+coverage*.xml
+*.coveragexml
+
+## OS files
+.DS_Store
+Thumbs.db
