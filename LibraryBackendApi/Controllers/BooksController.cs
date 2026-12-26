@@ -1,4 +1,4 @@
-
+using LibraryBackendApi.Models;
 using LibraryBackendApi.Services;
 using Microsoft.AspNetCore.Mvc;
 
@@ -14,29 +14,49 @@ namespace LibraryBackendApi.Controllers
             _bookService = bookService;
         }
 
-
         [HttpPost]
-        public async Task<IActionResult> AddBook([FromBody] CreateBookRequest createBookRequest)
+        public async Task<ActionResult<Book>> AddBook([FromBody] CreateBookRequest createBookRequest)
         {
-            // var book = new { Id = 1, Name = "la odisea" };
-            // return Ok(book);
-            var newBook = await _bookService.AddBook(createBookRequest.title);
-            return Ok(newBook);
+            try
+            {
+                var newBook = await _bookService.AddBook(createBookRequest.title);
+                return Ok(newBook);
+            }
+            catch (ArgumentException ex)
+            {
+                return BadRequest(ex.Message);
+            }
         }
 
         [HttpGet]
-        public IActionResult GetBooks()
+        public async Task<ActionResult<Book[]>> GetBooks()
         {
-            var books = new[]
-            {
-                new { Id = 1, Name = "la odisea" }, 
-                new { Id = 1, Name = "the hunger games" }
-            };
+            var allBooks = await _bookService.GetBooks();
 
-            return Ok(books);
+            return Ok(allBooks);
         }
+
+        [HttpPost("{bookId}/borrow")]
+        public async Task<ActionResult<Book>> MarkAsBorrowed([FromRoute] Guid bookId)
+        {
+            try
+            {
+                var bookUpdated = await _bookService.MarkAsBorrowed(bookId);
+                return Ok(bookUpdated);
+            }
+            catch (KeyNotFoundException ex)
+            {
+                return NotFound(ex.Message);
+            }
+            catch (InvalidOperationException ex)
+            {
+                return BadRequest(ex.Message);
+            }
+        }
+
+        public sealed record CreateBookRequest(string title);
     }
-
-
-    public sealed record CreateBookRequest(string title);
 }
+
+
+

@@ -1,6 +1,3 @@
-
-
-
 using LibraryBackendApi.Models;
 using Microsoft.EntityFrameworkCore;
 

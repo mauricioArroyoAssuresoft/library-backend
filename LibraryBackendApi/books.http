@@ -1,4 +1,5 @@
 @baseUrl = http://localhost:5299
+@bookId = d9f93083-d673-45af-9bb9-b6ca6246a3e9
 
 ### Get all books
 GET {{baseUrl}}/api/books
@@ -9,5 +10,8 @@ POST {{baseUrl}}/api/books
 Content-Type: application/json
 
 {
-  "title": "dune"
+  "title": "Example"
 }
+
+### Borrow a book
+POST {{baseUrl}}/api/books/{{bookId}}/borrow

@@ -1,13 +1,16 @@
 using LibraryBackendApi.Data;
+using LibraryBackendApi.Infrastructure;
+using LibraryBackendApi.Interfaces;
 using LibraryBackendApi.Services;
 using Microsoft.EntityFrameworkCore;
 
+
 var builder = WebApplication.CreateBuilder(args);
-// Add services to the container.
 builder.Services.AddDbContext<LibraryDbContext>(options =>
 {
     options.UseSqlite(builder.Configuration.GetConnectionString("LibraryDb"));
 });
+builder.Services.AddScoped<IBookRepository, EfBookRepository>();
 builder.Services.AddScoped<BookService>();
 builder.Services.AddOpenApi();
 builder.Services.AddControllers();
